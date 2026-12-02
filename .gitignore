@@ -1,0 +1,8 @@
+node_modules/
+dist/
+test-results/
+artifacts/screens/
+artifacts/evidence*
+*.log
+.DS_Store
+scripts/_*.mjs

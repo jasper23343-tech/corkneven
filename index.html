@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#141a2b" />
+    <meta name="description" content="CorkNeven — a freestyle skiing game in your browser. Carve, pop, cork and stomp lines through procedural terrain parks." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141a2b'/%3E%3Cpath d='M6 22 L16 8 L26 22' stroke='%23ff5a3c' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='22' r='2.4' fill='%23ffc845'/%3E%3C/svg%3E" />
+    <title>CorkNeven — Freestyle Skiing</title>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="game-canvas" aria-label="CorkNeven game view"></canvas>
+      <div id="vignette" aria-hidden="true"></div>
+
+      <section id="hud" class="hidden" aria-live="polite">
+        <div id="hud-park">
+          <div id="hud-park-name">Larchwood</div>
+          <div id="hud-progress"><div id="hud-progress-fill"></div></div>
+        </div>
+        <div id="hud-top-right">
+          <div class="hud-pills">
+            <button id="hud-view" type="button" aria-label="Switch camera view">View <kbd>C</kbd></button>
+            <button id="hud-menu" type="button" aria-label="Pause menu">Menu <kbd>Esc</kbd></button>
+          </div>
+          <div id="hud-score">
+            <div class="label">Score</div>
+            <div id="hud-score-value">0</div>
+            <div id="hud-medal-next"></div>
+          </div>
+        </div>
+        <div id="hud-trick">
+          <div id="hud-live"></div>
+          <div id="hud-callout"></div>
+          <div id="hud-line"></div>
+        </div>
+        <div id="hud-route">
+          <svg id="hud-map" viewBox="0 0 60 140" aria-hidden="true"></svg>
+          <div id="hud-route-stats">
+            <div><span id="hud-alt">0</span><span class="unit">m</span></div>
+            <div class="label">altitude</div>
+            <div class="gap"><span id="hud-left">0.00</span><span class="unit">km</span></div>
+            <div class="label">to finish</div>
+          </div>
+        </div>
+        <div id="hud-speed">
+          <div id="hud-speed-row"><span id="hud-speed-value">0</span><span id="hud-speed-unit">km/h</span></div>
+          <div id="hud-charge"><div id="hud-charge-fill"></div></div>
+          <div id="hud-time">0:00.0</div>
+        </div>
+        <div id="hud-hints"></div>
+        <div id="visor" aria-hidden="true">
+          <div class="visor-glass"></div>
+          <div class="visor-compass"><div class="visor-compass-strip"></div><i></i></div>
+          <svg class="visor-ladder" viewBox="-200 -200 400 400"><g class="visor-horizon"></g></svg>
+          <svg class="visor-reticle" viewBox="-40 -40 80 80"><circle r="14"/><path d="M-30 0 H-20 M20 0 H30 M0 -30 V-20 M0 20 V30"/><circle r="1.6" class="dot"/></svg>
+          <div class="visor-read visor-left"><span class="k">ALT</span><span id="visor-alt">0</span><span class="k">AIR</span><span id="visor-air">0.0</span></div>
+          <div class="visor-read visor-right"><span class="k">SPD</span><span id="visor-spd">0</span><span class="k">PITCH</span><span id="visor-pitch">0°</span></div>
+          <div class="visor-tag">CN-VISOR · LINK OK</div>
+        </div>
+      </section>
+
+      <section id="screen" aria-live="polite"></section>
+
+      <div id="touch-controls" aria-hidden="true">
+        <div id="touch-stick"><div id="touch-knob"></div></div>
+        <div id="touch-buttons">
+          <button id="touch-grab" type="button">GRAB</button>
+          <button id="touch-pop" type="button">POP</button>
+        </div>
+      </div>
+
+      <div id="boot" class="screen-card">
+        <div class="logo">Cork<span>Neven</span></div>
+        <div class="boot-sub" id="boot-status">Loading the mountain…</div>
+        <div class="boot-bar"><div id="boot-bar-fill"></div></div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
