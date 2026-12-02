@@ -10,7 +10,8 @@ export default defineConfig({
   // frame-time collapse makes game time drift from wall time, flaking timed
   // gameplay phases and screenshot baselines.
   workers: 1,
-  timeout: 30_000,
+  // GPU-less CI runners render in software: give each test more room there.
+  timeout: process.env.CI ? 120_000 : 30_000,
   expect: {
     timeout: 5_000,
   },

@@ -802,14 +802,16 @@ export class Game {
     };
     const w = window as unknown as Record<string, unknown>;
     w.render_game_to_text = textState;
-    w.advanceTime = (ms: number) => {
+    // `render: false` simulates without drawing (scripted runs draw once at the end; this keeps
+    // GPU-less CI runners, which render in software, fast).
+    w.advanceTime = (ms: number, render = true) => {
       const steps = Math.max(1, Math.round(ms / (SIM_DT * 1000)));
       for (let i = 0; i < steps; i += 1) {
         if (this.state === 'playing') this.simStep(SIM_DT);
         this.frameVisuals(SIM_DT);
       }
       this.alpha = 1;
-      this.render();
+      if (render) this.render();
     };
     w.__CORKNEVEN__ = {
       start: (parkId: string) => {
@@ -840,6 +842,7 @@ export class Game {
       },
       camera: () => this.camera,
       scene: () => this.scene,
+      renderFrame: () => this.render(),
       sun: () => this.sun,
       heightAt: (x: number, z: number) => this.terrain.height(x, z),
       centerX: (z: number) => this.terrain.centerX(z),

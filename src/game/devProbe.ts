@@ -16,6 +16,7 @@ type Api = {
   start(id: string): void;
   setManualClock(on: boolean): void;
   inject(i: Record<string, unknown> | null): void;
+  renderFrame(): void;
 };
 
 declare global {
@@ -26,7 +27,7 @@ declare global {
 }
 
 export function installDevProbe(): void {
-  const w = window as unknown as Window & { __CORKNEVEN__: Api; advanceTime(ms: number): void; render_game_to_text(): string };
+  const w = window as unknown as Window & { __CORKNEVEN__: Api; advanceTime(ms: number, render?: boolean): void; render_game_to_text(): string };
   const snap = () => JSON.parse(w.render_game_to_text()) as Snapshot;
 
   w.probe = (park, secs, plan, opts = {}) => {
@@ -42,7 +43,7 @@ export function installDevProbe(): void {
     for (let i = 0; i < secs * 8; i += 1) {
       const t = i / 8;
       api.inject(plan ? plan(t, s) : null);
-      w.advanceTime(125);
+      w.advanceTime(125, false);
       s = snap();
       if (s.lastLanding && s.lastLanding !== lastLanding) {
         lastLanding = s.lastLanding;
@@ -58,6 +59,7 @@ export function installDevProbe(): void {
       }
     }
     api.inject(null);
+    api.renderFrame();
     return { log: out.join('\n'), final: s, landings, tricks: [...tricks] };
   };
 
